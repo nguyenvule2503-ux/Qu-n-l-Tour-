@@ -449,9 +449,11 @@ app = Starlette(debug=False, routes=routes)
 
 
 if __name__ == "__main__":
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "8000"))
     print("============================================================")
     print("  SAIGONTOURIST CRM - Website Quan Tri Khach Hang & Tour")
-    print("  Truy cap tai: http://127.0.0.1:8000")
+    print(f"  Truy cap tai: http://{host}:{port}")
     print("  Tai khoan mac dinh: admin / admin123")
     print("============================================================")
-    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")
+    uvicorn.run(app, host=host, port=port, log_level="info")

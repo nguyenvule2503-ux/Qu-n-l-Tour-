@@ -1,0 +1,24 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & local secrets
+.env
+.env.*
+.session_secret
+.streamlit/secrets.toml
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Giữ lại file cơ sở dữ liệu (.db) để web online có dữ liệu mẫu
+!*.db

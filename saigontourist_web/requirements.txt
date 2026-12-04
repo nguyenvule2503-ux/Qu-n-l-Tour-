@@ -1,0 +1,6 @@
+starlette>=0.40.0
+uvicorn>=0.30.0
+Jinja2>=3.1.0
+itsdangerous>=2.2.0
+python-multipart>=0.0.9
+streamlit>=1.35.0

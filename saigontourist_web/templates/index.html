@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Quản trị Khách hàng – Saigontourist</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <img src="/static/img/logo-flower.png" alt="Logo Saigontourist" />
+        <div>
+          <div class="sidebar-logo-title">SAIGONTOURIST</div>
+          <div class="sidebar-logo-sub">Tận hưởng bản sắc Việt</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-view="home">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>Trang chủ</span>
+        </button>
+        <button class="nav-item" data-view="list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Danh sách &amp; tìm kiếm</span>
+        </button>
+        <button class="nav-item" data-view="add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Nhập khách hàng mới</span>
+        </button>
+        <button class="nav-item" data-view="edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Cập nhật thông tin</span>
+        </button>
+        <button class="nav-item" data-view="delete">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          <span>Xóa khách hàng</span>
+        </button>
+        <button class="nav-item" data-view="management">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          <span>Quản trị thông tin khách hàng</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.02 1.44 1.1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Cài đặt</span>
+        </button>
+      </nav>
+
+      <svg class="sidebar-watermark" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M25 220C28 140 78 92 142 108C124 148 100 185 78 220H25Z" stroke="white" stroke-width="3" fill="rgba(255,255,255,0.12)"/>
+        <path d="M88 220C102 152 146 116 205 135C182 170 156 198 134 220H88Z" stroke="white" stroke-width="3" fill="rgba(255,255,255,0.08)"/>
+        <path d="M0 220C4 162 38 118 85 112C76 152 58 188 38 220H0Z" stroke="white" stroke-width="3" fill="rgba(255,255,255,0.1)"/>
+      </svg>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <div class="topbar-breadcrumb" id="topbarTitle">Trang chủ &amp; Tổng quan</div>
+            <div class="topbar-subtitle">Hệ thống Quản trị Khách hàng Tour Du lịch – Lữ hành Saigontourist</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-badge-btn" id="topbarBellBtn" title="Xem nhắc việc &amp; thông báo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="topbarNotifDot" style="display:none;"></span>
+          </button>
+
+          <div class="user-pill">
+            <div class="user-avatar">AD</div>
+            <div class="user-info">
+              <strong>{{ user.ho_ten }}</strong>
+              <span>{{ user.vai_tro }}</span>
+            </div>
+            <a href="/logout" class="logout-link">Đăng xuất</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- 1. VIEW: HOME / DASHBOARD -->
+        <section class="view-section active" id="view-home">
+          <div class="home-welcome-banner">
+            <img src="/static/img/hero-saigon.png" alt="Saigontourist" class="home-welcome-bg" />
+            <div class="home-welcome-text">
+              <h2>Xin chào 👋</h2>
+              <div class="eyebrow">YOUR NEXT JOURNEY STARTS HERE</div>
+              <div class="headline">Kết nối khách hàng – Chạm đến hành trình</div>
+              <div class="desc">Quản lý khách hàng hiệu quả – Kiến tạo hành trình trọn vẹn</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon blue">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              </div>
+              <div>
+                <div class="kpi-label">Tổng số khách hàng</div>
+                <div class="kpi-value" id="kpiTotalCustomers">0</div>
+                <div class="kpi-sub">Hồ sơ đang lưu trữ trong hệ thống</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon orange">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              </div>
+              <div>
+                <div class="kpi-label">Tổng số tour đang mở</div>
+                <div class="kpi-value" id="kpiTotalTours">0</div>
+                <div class="kpi-sub"><strong id="kpiUpcomingTours">0</strong> tour sắp khởi hành</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon gold">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg>
+              </div>
+              <div>
+                <div class="kpi-label">Tổng giá trị đăng ký</div>
+                <div class="kpi-value" id="kpiRevenue">0 đ</div>
+                <div class="kpi-sub">Đã thu: <strong id="kpiCollected">0 đ</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase">
+            <img src="/static/img/hero-halong.jpg" alt="Vịnh Hạ Long" class="hero-showcase-bg" />
+            <div class="hero-showcase-overlay"></div>
+
+            <div class="hero-filter-bar" id="heroCategoryTabs">
+              <button class="hero-tab-btn active" data-cat="">Trang chủ</button>
+              <button class="hero-tab-btn" data-cat="Tour trong nước">Tour trong nước</button>
+              <button class="hero-tab-btn" data-cat="Tour nước ngoài">Tour nước ngoài</button>
+              <button class="hero-tab-btn" data-cat="Dịch vụ khác">Dịch vụ khác</button>
+            </div>
+
+            <div class="hero-copy">
+              <h3>Đón Tết Dương Lịch 2027</h3>
+              <p>Khởi đầu năm mới với những hành trình du lịch đầy cảm hứng cùng Lữ Hành Saigontourist!</p>
+            </div>
+
+            <div class="hero-cta-wrap">
+              <button class="btn btn-gold" id="heroExploreBtn">Khám phá danh sách khách hàng &amp; tour</button>
+            </div>
+          </div>
+
+          <div class="section-header-row">
+            <h3 class="section-title" id="homeToursHeading">Danh mục Tour nổi bật</h3>
+            <button class="btn btn-outline btn-sm" data-goto="add">+ Nhập khách hàng &amp; đăng ký tour</button>
+          </div>
+          <div class="tour-cards-grid" id="homeTourCards"></div>
+        </section>
+
+        <!-- 2. VIEW: LIST & SEARCH -->
+        <section class="view-section" id="view-list">
+          <div class="page-banner-header">
+            <img src="/static/img/hero-saigon.png" alt="Saigontourist" />
+            <div>
+              <h2>Danh sách khách hàng</h2>
+              <p>Tra cứu nhanh theo Mã KH, họ tên, số điện thoại hoặc tên tour đăng ký</p>
+            </div>
+          </div>
+
+          <div class="card toolbar-card">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="listSearchInput" placeholder="Tìm theo Mã KH, họ và tên, SĐT hoặc tên tour..." />
+            </div>
+            <select id="listTourFilter" class="select-control">
+              <option value="">Tất cả tour</option>
+            </select>
+            <button class="btn btn-orange" id="listSearchBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              Tìm kiếm
+            </button>
+            <button class="btn btn-blue" data-goto="add">+ Thêm khách hàng</button>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã khách hàng</th>
+                    <th>Họ và tên</th>
+                    <th>Email</th>
+                    <th>Số điện thoại</th>
+                    <th>Tour đăng kí</th>
+                    <th style="text-align:center;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <a href="/api/customers/export" id="exportExcelBtn" class="btn btn-orange">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Xuất file Excel
+              </a>
+              <div class="pagination" id="listPagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. VIEW: ADD CUSTOMER -->
+        <section class="view-section" id="view-add">
+          <div class="split-form-layout">
+            <div class="split-visual-card">
+              <img src="/static/img/hero-saigon.png" alt="Saigontourist" class="bg-photo" />
+              <div class="split-visual-overlay"></div>
+              <svg class="split-wave-svg" viewBox="0 0 300 170" fill="none" aria-hidden="true">
+                <path d="M0 15C88 28 175 88 280 170H0V15Z" fill="#0b418d" fill-opacity="0.92"/>
+                <path d="M0 15C88 28 175 88 280 170" stroke="#ffdc5d" stroke-width="3"/>
+              </svg>
+              <div class="split-visual-header">
+                <h2>Thêm khách hàng</h2>
+                <p>Nhập thông tin khách hàng để lưu vào hệ thống quản trị Saigontourist</p>
+              </div>
+              <div style="position:relative;z-index:2;color:#fff;font-size:0.85rem;font-weight:500;">
+                Hồ sơ khách hàng được đồng bộ trực tiếp với cơ sở dữ liệu tour &amp; công nợ.
+              </div>
+            </div>
+
+            <div class="card form-panel-card">
+              <div class="form-logo-head">
+                <img src="/static/img/logo-flower.png" alt="Logo" />
+                <div>
+                  <strong>SAIGONTOURIST</strong>
+                  <span>Hồ sơ khách hàng mới</span>
+                </div>
+              </div>
+
+              <form id="addCustomerForm" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="addMaKh">Mã khách hàng *</label>
+                    <div class="input-with-btn">
+                      <input type="text" id="addMaKh" name="ma_kh" class="form-control" maxlength="6" placeholder="VD: KH009" />
+                      <button type="button" class="btn btn-outline btn-sm" id="suggestCodeBtn" title="Gợi ý mã mới">Tự động</button>
+                    </div>
+                    <span class="field-error" data-err="ma_kh"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="addHoTen">Họ và tên *</label>
+                    <input type="text" id="addHoTen" name="ho_ten" class="form-control" placeholder="Nguyễn Văn A" />
+                    <span class="field-error" data-err="ho_ten"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="addNgaySinh">Ngày sinh (dd/mm/yyyy) *</label>
+                    <input type="text" id="addNgaySinh" name="ngay_sinh" class="form-control" placeholder="25/03/1995" />
+                    <span class="field-error" data-err="ngay_sinh"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="addGioiTinh">Giới tính *</label>
+                    <select id="addGioiTinh" name="gioi_tinh" class="form-control">
+                      <option value="Nam">Nam</option>
+                      <option value="Nữ">Nữ</option>
+                    </select>
+                    <span class="field-error" data-err="gioi_tinh"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="addEmail">Email *</label>
+                    <input type="email" id="addEmail" name="email" class="form-control" placeholder="khachhang@gmail.com" />
+                    <span class="field-error" data-err="email"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="addSdt">Số điện thoại (10 số) *</label>
+                    <input type="text" id="addSdt" name="sdt" class="form-control" maxlength="10" placeholder="0912345678" />
+                    <span class="field-error" data-err="sdt"></span>
+                  </div>
+
+                  <div class="form-group full">
+                    <label for="addDiaChi">Địa chỉ *</label>
+                    <input type="text" id="addDiaChi" name="dia_chi" class="form-control" placeholder="Quận 1, TP. Hồ Chí Minh" />
+                    <span class="field-error" data-err="dia_chi"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="addTour">Tour đăng kí</label>
+                    <select id="addTour" name="ma_tour" class="form-control">
+                      <option value="">-- Chưa đăng ký tour --</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="addPaid">Đã thanh toán (VNĐ)</label>
+                    <input type="number" id="addPaid" name="da_thanh_toan" class="form-control" min="0" step="100000" value="0" />
+                  </div>
+
+                  <div class="form-group full">
+                    <label for="addGhiChu">Ghi chú</label>
+                    <textarea id="addGhiChu" name="ghi_chu" class="form-control" placeholder="Yêu cầu đặc biệt về ăn uống, phòng nghỉ, ghế ngồi..."></textarea>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn btn-outline" id="addCancelBtn">Hủy</button>
+                  <button type="submit" class="btn btn-orange">Lưu khách hàng</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. VIEW: EDIT CUSTOMER -->
+        <section class="view-section" id="view-edit">
+          <div class="split-form-layout">
+            <div class="split-visual-card">
+              <img src="/static/img/hero-halong.jpg" alt="Saigontourist" class="bg-photo" />
+              <div class="split-visual-overlay"></div>
+              <svg class="split-wave-svg" viewBox="0 0 300 170" fill="none" aria-hidden="true">
+                <path d="M0 15C88 28 175 88 280 170H0V15Z" fill="#0b418d" fill-opacity="0.92"/>
+                <path d="M0 15C88 28 175 88 280 170" stroke="#ffdc5d" stroke-width="3"/>
+              </svg>
+              <div class="split-visual-header">
+                <h2>Cập nhật thông tin khách hàng</h2>
+                <p>Chọn khách hàng bên dưới để chỉnh sửa hồ sơ hoặc thay đổi tour đăng ký</p>
+                <div style="margin-top:16px;background:rgba(255,255,255,0.95);padding:14px;border-radius:14px;box-shadow:var(--shadow-sm);">
+                  <label for="editSelector" style="display:block;font-size:0.8rem;font-weight:700;color:var(--brand-blue);margin-bottom:6px;">Chọn khách hàng cần cập nhật</label>
+                  <select id="editSelector" class="form-control"></select>
+                </div>
+              </div>
+              <div style="position:relative;z-index:2;color:#fff;font-size:0.84rem;">
+                Mã khách hàng là định danh duy nhất và không thay đổi khi cập nhật.
+              </div>
+            </div>
+
+            <div class="card form-panel-card">
+              <div class="form-logo-head">
+                <img src="/static/img/logo-flower.png" alt="Logo" />
+                <div>
+                  <strong>SAIGONTOURIST</strong>
+                  <span>Tận hưởng bản sắc Việt</span>
+                </div>
+              </div>
+
+              <form id="editCustomerForm" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="editMaKh">Mã khách hàng</label>
+                    <input type="text" id="editMaKh" name="ma_kh" class="form-control" readonly />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editHoTen">Họ và tên *</label>
+                    <input type="text" id="editHoTen" name="ho_ten" class="form-control" />
+                    <span class="field-error" data-err="ho_ten"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editNgaySinh">Ngày sinh (dd/mm/yyyy) *</label>
+                    <input type="text" id="editNgaySinh" name="ngay_sinh" class="form-control" />
+                    <span class="field-error" data-err="ngay_sinh"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editGioiTinh">Giới tính *</label>
+                    <select id="editGioiTinh" name="gioi_tinh" class="form-control">
+                      <option value="Nam">Nam</option>
+                      <option value="Nữ">Nữ</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editEmail">Email *</label>
+                    <input type="email" id="editEmail" name="email" class="form-control" />
+                    <span class="field-error" data-err="email"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editSdt">Số điện thoại *</label>
+                    <input type="text" id="editSdt" name="sdt" class="form-control" maxlength="10" />
+                    <span class="field-error" data-err="sdt"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editDiaChi">Địa chỉ *</label>
+                    <input type="text" id="editDiaChi" name="dia_chi" class="form-control" />
+                    <span class="field-error" data-err="dia_chi"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editTour">Tour đăng kí</label>
+                    <select id="editTour" name="ma_tour" class="form-control">
+                      <option value="">-- Giữ nguyên / Chưa chọn --</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full">
+                    <label for="editGhiChu">Ghi chú</label>
+                    <textarea id="editGhiChu" name="ghi_chu" class="form-control"></textarea>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn btn-outline" data-goto="list">Hủy</button>
+                  <button type="submit" class="btn btn-orange">Lưu thay đổi</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. VIEW: DELETE CUSTOMER -->
+        <section class="view-section" id="view-delete">
+          <div class="page-banner-header">
+            <img src="/static/img/hero-saigon.png" alt="Saigontourist" />
+            <div>
+              <h2>Xóa khách hàng</h2>
+              <p>Xóa khách hàng khỏi hệ thống (bao gồm xác nhận thông tin trước khi xóa)</p>
+            </div>
+          </div>
+
+          <div class="delete-grid">
+            <div class="card delete-panel">
+              <h3>Chọn khách hàng cần xóa</h3>
+              <div class="search-box" style="margin-bottom:14px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="deleteSearchInput" placeholder="Tìm theo Mã KH, họ và tên, SĐT hoặc tên tour..." />
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Chọn</th>
+                      <th>Mã KH</th>
+                      <th>Họ và tên</th>
+                      <th>SĐT</th>
+                      <th>Email</th>
+                    </tr>
+                  </thead>
+                  <tbody id="deleteTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card delete-panel">
+              <h3>Thông tin khách hàng được chọn</h3>
+              <div id="deleteDetailEmpty" class="empty-state">
+                Vui lòng chọn một khách hàng từ danh sách bên trái để xem chi tiết.
+              </div>
+              <div id="deleteDetailContent" style="display:none;">
+                <table class="detail-kv-table">
+                  <tr><th>Mã KH</th><td id="delMaKh"></td></tr>
+                  <tr><th>Họ và tên</th><td id="delHoTen"></td></tr>
+                  <tr><th>SĐT</th><td id="delSdt"></td></tr>
+                  <tr><th>Email</th><td id="delEmail"></td></tr>
+                  <tr><th>Tour đăng kí</th><td id="delTour"></td></tr>
+                </table>
+
+                <div class="warning-box">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span>Bạn có chắc chắn muốn xóa khách hàng này không ?</span>
+                </div>
+
+                <div style="display:flex;gap:12px;justify-content:flex-end;">
+                  <button type="button" class="btn btn-outline" id="deleteCancelBtn">Hủy</button>
+                  <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                    Xóa khách hàng
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. VIEW: MANAGEMENT (SCREEN 7) -->
+        <section class="view-section" id="view-management">
+          <div class="page-banner-header">
+            <img src="/static/img/hero-saigon.png" alt="Saigontourist" />
+            <div>
+              <h2>Quản trị thông tin khách hàng</h2>
+              <p>Theo dõi lịch sử đăng kí tour, nhắc việc khởi hành và thanh toán công nợ</p>
+            </div>
+          </div>
+
+          <div class="mgmt-pills-bar">
+            <div class="mgmt-tabs" id="mgmtTabs">
+              <button class="mgmt-tab active" data-tab="all">Tất cả mục quản trị</button>
+              <button class="mgmt-tab" data-tab="history">Lịch sử đăng kí Tour</button>
+              <button class="mgmt-tab" data-tab="reminders">Nhắc việc &amp; thông báo</button>
+              <button class="mgmt-tab" data-tab="payments">Thanh toán và công nợ</button>
+            </div>
+            <button class="btn btn-orange" id="openNewBookingBtn">+ Đăng ký tour mới</button>
+          </div>
+
+          <div class="mgmt-top-grid" id="mgmtTopGrid">
+            <div class="card table-card" id="mgmtHistoryCard">
+              <div class="panel-heading">
+                <h3>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Lịch sử đăng kí Tour
+                </h3>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mã KH</th>
+                      <th>Họ và tên</th>
+                      <th>Tour đăng kí</th>
+                      <th>Ngày đăng kí</th>
+                      <th>Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookingsHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" id="mgmtRemindersCard">
+              <div class="panel-heading">
+                <h3>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  Nhắc việc &amp; Thông báo
+                </h3>
+              </div>
+              <div class="notif-list" id="notificationsList"></div>
+              <form class="notif-add-row" id="addNotifForm">
+                <input type="text" id="newNotifInput" class="form-control" style="height:38px;" placeholder="Thêm nhắc việc mới..." required />
+                <button type="submit" class="btn btn-blue btn-sm">Thêm</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card table-card" id="mgmtPaymentsCard">
+            <div class="panel-heading">
+              <h3>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Thanh toán và công nợ
+              </h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã KH</th>
+                    <th>Họ và tên</th>
+                    <th>Tour đăng kí</th>
+                    <th>Tổng tiền</th>
+                    <th>Đã thanh toán</th>
+                    <th>Còn nợ</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. VIEW: SETTINGS -->
+        <section class="view-section" id="view-settings">
+          <div class="page-banner-header">
+            <img src="/static/img/hero-saigon.png" alt="Saigontourist" />
+            <div>
+              <h2>Cài đặt hệ thống &amp; Danh mục Tour</h2>
+              <p>Quản lý danh sách tour du lịch và bảo mật tài khoản quản trị</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card settings-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <h3 style="margin-bottom:0;">Danh mục Tour du lịch</h3>
+              </div>
+              <div class="table-responsive" style="margin-bottom:18px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mã</th>
+                      <th>Tên tour</th>
+                      <th>Phân loại</th>
+                      <th>Khởi hành</th>
+                      <th>Giá</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="settingsToursBody"></tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top:8px;">Thêm Tour mới</h3>
+              <form id="addTourForm" class="form-grid-2">
+                <div class="form-group">
+                  <label>Mã Tour *</label>
+                  <input type="text" name="ma_tour" class="form-control" placeholder="T008" required />
+                </div>
+                <div class="form-group">
+                  <label>Tên Tour *</label>
+                  <input type="text" name="ten_tour" class="form-control" placeholder="Sapa – Fansipan 3N2Đ" required />
+                </div>
+                <div class="form-group">
+                  <label>Loại Tour</label>
+                  <select name="loai_tour" class="form-control">
+                    <option value="Tour trong nước">Tour trong nước</option>
+                    <option value="Tour nước ngoài">Tour nước ngoài</option>
+                    <option value="Dịch vụ khác">Dịch vụ khác</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Ngày khởi hành *</label>
+                  <input type="text" name="ngay_khoi_hanh" class="form-control" placeholder="15/01/2027" required />
+                </div>
+                <div class="form-group">
+                  <label>Thời lượng *</label>
+                  <input type="text" name="so_ngay" class="form-control" placeholder="3N2Đ" required />
+                </div>
+                <div class="form-group">
+                  <label>Giá Tour (VNĐ) *</label>
+                  <input type="number" name="gia_tour" class="form-control" min="100000" step="100000" placeholder="5500000" required />
+                </div>
+                <div class="form-group full" style="flex-direction:row;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-orange">+ Lưu Tour mới</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card settings-card">
+              <h3>Đổi mật khẩu quản trị</h3>
+              <form id="changePasswordForm">
+                <div class="form-group" style="margin-bottom:12px;">
+                  <label>Mật khẩu hiện tại</label>
+                  <input type="password" name="old_password" class="form-control" required />
+                </div>
+                <div class="form-group" style="margin-bottom:12px;">
+                  <label>Mật khẩu mới (tối thiểu 6 ký tự)</label>
+                  <input type="password" name="new_password" class="form-control" minlength="6" required />
+                </div>
+                <button type="submit" class="btn btn-blue">Cập nhật mật khẩu</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW BOOKING -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Đăng ký Tour cho khách hàng</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('bookingModal')">Đóng</button>
+      </div>
+      <form id="newBookingForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Khách hàng</label>
+          <select name="ma_kh" id="bookingKhSelect" class="form-control" required></select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Tour du lịch</label>
+          <select name="ma_tour" id="bookingTourSelect" class="form-control" required></select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Số lượng khách</label>
+            <input type="number" name="so_luong_khach" class="form-control" min="1" value="1" required />
+          </div>
+          <div class="form-group">
+            <label>Đã thanh toán (VNĐ)</label>
+            <input type="number" name="da_thanh_toan" class="form-control" min="0" step="100000" value="0" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label>Trạng thái tour</label>
+          <select name="trang_thai_tour" class="form-control">
+            <option value="Chờ khởi hành">Chờ khởi hành</option>
+            <option value="Đang tham gia">Đang tham gia</option>
+            <option value="Đã hoàn thành">Đã hoàn thành</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('bookingModal')">Hủy</button>
+          <button type="submit" class="btn btn-orange">Xác nhận đăng ký</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: UPDATE PAYMENT -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Cập nhật thanh toán công nợ</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('paymentModal')">Đóng</button>
+      </div>
+      <form id="updatePaymentForm">
+        <input type="hidden" id="payBookingId" />
+        <p id="payModalDesc" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;"></p>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Tổng số tiền đã thanh toán (VNĐ)</label>
+          <input type="number" id="payAmountInput" class="form-control" min="0" step="100000" required />
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Trạng thái tham gia tour</label>
+          <select id="payStatusSelect" class="form-control">
+            <option value="Chờ khởi hành">Chờ khởi hành</option>
+            <option value="Đang tham gia">Đang tham gia</option>
+            <option value="Đã hoàn thành">Đã hoàn thành</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('paymentModal')">Hủy</button>
+          <button type="submit" class="btn btn-orange">Lưu thanh toán</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
